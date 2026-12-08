@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|fork",
+        "hooks": [
+          { "type": "command", "command": "/home/YOU/.claude/hooks/session-log.sh" }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "/home/YOU/.claude/hooks/session-log-prompt.sh", "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}
