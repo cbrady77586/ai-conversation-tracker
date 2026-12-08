@@ -1,0 +1,28 @@
+query($fromGit: GitTimestamp!, $toGit: GitTimestamp!, $prQuery: String!, $commitLimit: Int!) {
+  viewer {
+    login
+    repositories(first: 25, orderBy: {field: PUSHED_AT, direction: DESC},
+                 affiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]) {
+      totalCount
+      nodes {
+        nameWithOwner url isPrivate pushedAt
+        defaultBranchRef {
+          name
+          target {
+            ... on Commit {
+              history(since: $fromGit, until: $toGit, first: $commitLimit) {
+                totalCount
+                nodes { messageHeadline committedDate url author { user { login } } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  search(type: ISSUE, query: $prQuery, first: 50) {
+    issueCount
+    nodes { ... on PullRequest { title url state createdAt repository { nameWithOwner url } } }
+  }
+  rateLimit { remaining resetAt cost }
+}
